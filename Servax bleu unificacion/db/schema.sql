@@ -129,6 +129,37 @@ CREATE TABLE InventarioPez (
 );
 GO
 
+-- MuestreoAgua y CrecimientoAnual: las usan HomeController.Index (dashboard),
+-- MuestreoAguaController y CrecimientoAnualController. Faltaban en este script
+-- (solo estaban en Docs/Archivo/schema_ServaxBleu.sql) y sin ellas el dashboard
+-- falla en una instalación limpia. Definición copiada de esa versión.
+CREATE TABLE MuestreoAgua (
+    IdMuestreo           INT IDENTITY(1,1) PRIMARY KEY,
+    IdCorral             INT NOT NULL FOREIGN KEY REFERENCES Corral(IdCorral),
+    Fecha                DATE NOT NULL DEFAULT GETDATE(),
+    Temperatura          FLOAT NULL,
+    Oxigeno              FLOAT NULL,
+    Profundidad          FLOAT NULL,
+    PH                   FLOAT NULL,
+    Salinidad            FLOAT NULL,
+    Nutrientes           VARCHAR(200) NULL,
+    Irregularidad        VARCHAR(200) NULL,
+    Observaciones        VARCHAR(500) NULL
+);
+GO
+
+CREATE TABLE CrecimientoAnual (
+    IdCrecimiento        INT IDENTITY(1,1) PRIMARY KEY,
+    IdCorral             INT NOT NULL FOREIGN KEY REFERENCES Corral(IdCorral),
+    IdEspecie            INT NOT NULL FOREIGN KEY REFERENCES Especie(IdEspecie),
+    Anio                 INT NOT NULL,
+    PesoPromedioInicial  DECIMAL(10,2) NULL,
+    PesoPromedioFinal    DECIMAL(10,2) NULL,
+    TasaCrecimiento      FLOAT NULL,
+    Observaciones        VARCHAR(500) NULL
+);
+GO
+
 -- AQUÍ ESTÁ EL CAMBIO CLAVE: IdPresentacion nace con la tabla
 CREATE TABLE RegistroAlimentacion (
     IdRegistro           INT IDENTITY(1,1) PRIMARY KEY,
@@ -259,6 +290,7 @@ GO
 -- Índices de apoyo 
 CREATE INDEX idx_RegistroAlimentacion_Corral_Fecha ON RegistroAlimentacion(IdCorral, Fecha);
 CREATE INDEX idx_LecturaSensor_Corral_Fecha ON LecturaSensorCorral(IdCorral, Fecha);
+CREATE INDEX idx_MuestreoAgua_Corral_Fecha ON MuestreoAgua(IdCorral, Fecha);
 GO
 
 -- =====================================================================
@@ -341,4 +373,6 @@ FROM CalculoCargaBarco cb
 JOIN Barco b ON b.IdBarco = cb.IdBarco
 JOIN Alimento al ON al.IdAlimento = cb.IdAlimento
 JOIN PresentacionAlimento p ON p.IdPresentacion = cb.IdPresentacion;
-GO-- Ver Docs/archivo/ para las versiones previas (schema_ServaxBleu.sql, schema_CalidadAgua_Alimentacion_v2.sql, migration_EstacionMonitoreo.sql), conservadas como historial.
+GO
+
+-- Ver Docs/Archivo/ para las versiones previas (schema_ServaxBleu.sql, schema_CalidadAgua_Alimentacion_v2.sql, migration_EstacionMonitoreo.sql), conservadas como historial.

@@ -297,9 +297,9 @@ namespace Servax_bleu_unificacion.Controllers
                 IdCorral = dr.GetInt32(dr.GetOrdinal("IdCorral")),
                 IdEspecie = dr.GetInt32(dr.GetOrdinal("IdEspecie")),
                 Cantidad = dr.GetInt32(dr.GetOrdinal("Cantidad")),
-                PesoPromedioKg = dr["PesoPromedioKg"] != DBNull.Value ? (decimal?)dr["PesoPromedioKg"] : null,
+                PesoPromedioKg = dr["PesoPromedioKg"] != DBNull.Value ? Convert.ToDecimal(dr["PesoPromedioKg"]) : (decimal?)null,
                 Estado = dr["Estado"] as string,
-                FechaRegistro = dr["FechaRegistro"] != DBNull.Value ? (DateTime?)dr["FechaRegistro"] : null,
+                FechaRegistro = dr["FechaRegistro"] != DBNull.Value ? Convert.ToDateTime(dr["FechaRegistro"]) : (DateTime?)null,
                 Observaciones = dr["Observaciones"] as string
             };
             if (conJoins)

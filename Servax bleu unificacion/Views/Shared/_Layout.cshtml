@@ -120,6 +120,7 @@
                             <li><a class="dropdown-item" href="@Url.Action("Index", "Corral")"><i class="fa-solid fa-water me-2 opacity-75"></i>Corrales</a></li>
                             <li><a class="dropdown-item" href="@Url.Action("Index", "Especie")"><i class="fa-solid fa-fish me-2 opacity-75"></i>Especies</a></li>
                             <li><a class="dropdown-item" href="@Url.Action("Index", "InventarioPez")"><i class="fa-solid fa-boxes-stacked me-2 opacity-75"></i>Inventario de Peces</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "MuestreoAgua")"><i class="fa-solid fa-vial me-2 opacity-75"></i>Muestreos de Agua</a></li>
                             <li><a class="dropdown-item" href="@Url.Action("Index", "MuestreoAbiotico")"><i class="fa-solid fa-flask me-2 opacity-75"></i>Muestreos Abióticos</a></li>
                             <li><a class="dropdown-item" href="@Url.Action("Index", "LecturaSensorCorral")"><i class="fa-solid fa-temperature-half me-2 opacity-75"></i>Lecturas de Sensores</a></li>
                             <li><a class="dropdown-item" href="@Url.Action("Index", "CrecimientoAnual")"><i class="fa-solid fa-chart-line me-2 opacity-75"></i>Crecimiento Anual</a></li>
@@ -168,32 +169,32 @@
 
     <!-- Script de Alternancia Modo Oscuro/Claro -->
     <script>
-                                        const themeToggleBtn = document.getElementById('btnThemeToggle');
-                                        const themeIcon = document.getElementById('themeIcon');
-                                        const htmlElement = document.documentElement;
+                                                        const themeToggleBtn = document.getElementById('btnThemeToggle');
+                                                        const themeIcon = document.getElementById('themeIcon');
+                                                        const htmlElement = document.documentElement;
 
-                                        const savedTheme = localStorage.getItem('theme') || 'light';
-                                        htmlElement.setAttribute('data-bs-theme', savedTheme);
-                                        actualizarIcono(savedTheme);
+                                                        const savedTheme = localStorage.getItem('theme') || 'light';
+                                                        htmlElement.setAttribute('data-bs-theme', savedTheme);
+                                                        actualizarIcono(savedTheme);
 
-                                        themeToggleBtn.addEventListener('click', () => {
-                                            const currentTheme = htmlElement.getAttribute('data-bs-theme');
-                                            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                                                        themeToggleBtn.addEventListener('click', () => {
+                                                            const currentTheme = htmlElement.getAttribute('data-bs-theme');
+                                                            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
-                                            htmlElement.setAttribute('data-bs-theme', newTheme);
-                                            localStorage.setItem('theme', newTheme);
-                                            actualizarIcono(newTheme);
-                                        });
+                                                            htmlElement.setAttribute('data-bs-theme', newTheme);
+                                                            localStorage.setItem('theme', newTheme);
+                                                            actualizarIcono(newTheme);
+                                                        });
 
-                                        function actualizarIcono(theme) {
-                                            if (theme === 'dark') {
-                                                themeIcon.classList.remove('fa-moon');
-                                                themeIcon.classList.add('fa-sun');
-                                            } else {
-                                                themeIcon.classList.remove('fa-sun');
-                                                themeIcon.classList.add('fa-moon');
-                                            }
-                                        }
+                                                        function actualizarIcono(theme) {
+                                                            if (theme === 'dark') {
+                                                                themeIcon.classList.remove('fa-moon');
+                                                                themeIcon.classList.add('fa-sun');
+                                                            } else {
+                                                                themeIcon.classList.remove('fa-sun');
+                                                                themeIcon.classList.add('fa-moon');
+                                                            }
+                                                        }
     </script>
 </body>
 </html>

@@ -402,6 +402,7 @@
     <Content Include="Views\MuestreoAbiotico\Edit.cshtml" />
     <Content Include="Views\MuestreoAbiotico\Index.cshtml" />
     <Content Include="Scripts\interfaces\README.md" />
+    <Content Include="Views\Reporte\Carnada.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

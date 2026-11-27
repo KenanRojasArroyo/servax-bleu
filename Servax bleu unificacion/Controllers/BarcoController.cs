@@ -160,7 +160,7 @@ namespace Servax_bleu_unificacion.Controllers
                 Nombre = dr["Nombre"] as string,
                 CapacidadToneladas = dr.GetDecimal(dr.GetOrdinal("CapacidadToneladas")),
                 Estado = dr["Estado"] as string,
-                FechaAlta = dr["FechaAlta"] != DBNull.Value ? (DateTime?)dr["FechaAlta"] : null,
+                FechaAlta = dr["FechaAlta"] != DBNull.Value ? Convert.ToDateTime(dr["FechaAlta"]) : (DateTime?)null,
                 Observaciones = dr["Observaciones"] as string
             };
         }

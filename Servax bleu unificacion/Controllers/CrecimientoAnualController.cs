@@ -227,12 +227,12 @@ namespace Servax_bleu_unificacion.Controllers
         {
             var ca = new CrecimientoAnual
             {
-                IdCrecimiento = dr.GetInt32(dr.GetOrdinal("IdCrecimiento")),
-                IdCorral = dr.GetInt32(dr.GetOrdinal("IdCorral")),
-                IdEspecie = dr.GetInt32(dr.GetOrdinal("IdEspecie")),
-                Anio = dr.GetInt32(dr.GetOrdinal("Anio")),
-                PesoPromedioInicial = dr["PesoPromedioInicial"] != DBNull.Value ? (decimal?)dr["PesoPromedioInicial"] : null,
-                PesoPromedioFinal = dr["PesoPromedioFinal"] != DBNull.Value ? (decimal?)dr["PesoPromedioFinal"] : null,
+                IdCrecimiento = Convert.ToInt32(dr["IdCrecimiento"]),
+                IdCorral = Convert.ToInt32(dr["IdCorral"]),
+                IdEspecie = Convert.ToInt32(dr["IdEspecie"]),
+                Anio = Convert.ToInt32(dr["Anio"]),
+                PesoPromedioInicial = dr["PesoPromedioInicial"] != DBNull.Value ? Convert.ToDecimal(dr["PesoPromedioInicial"]) : (decimal?)null,
+                PesoPromedioFinal = dr["PesoPromedioFinal"] != DBNull.Value ? Convert.ToDecimal(dr["PesoPromedioFinal"]) : (decimal?)null,
                 TasaCrecimiento = dr["TasaCrecimiento"] != DBNull.Value ? (float?)Convert.ToDouble(dr["TasaCrecimiento"]) : null,
                 Observaciones = dr["Observaciones"] as string
             };

@@ -204,8 +204,11 @@ namespace Servax_bleu_unificacion.Controllers
                 IdCorral = dr.GetInt32(dr.GetOrdinal("IdCorral")),
                 Nombre = dr["Nombre"] as string,
                 Ubicacion = dr["Ubicacion"] as string,
-                CapacidadMaxima = dr["CapacidadMaxima"] != DBNull.Value ? (decimal?)dr["CapacidadMaxima"] : null,
-                FechaInstalacion = dr["FechaInstalacion"] != DBNull.Value ? (DateTime?)dr["FechaInstalacion"] : null,
+                // Convert.To* en vez de cast directo: un cast directo tipo "(decimal?)dr[...]"
+                // solo funciona si el tipo boxeado coincide EXACTO con el de la columna real;
+                // si no, truena con InvalidCastException ("La conversión especificada no es válida").
+                CapacidadMaxima = dr["CapacidadMaxima"] != DBNull.Value ? Convert.ToDecimal(dr["CapacidadMaxima"]) : (decimal?)null,
+                FechaInstalacion = dr["FechaInstalacion"] != DBNull.Value ? Convert.ToDateTime(dr["FechaInstalacion"]) : (DateTime?)null,
                 Estado = dr["Estado"] as string,
                 Observaciones = dr["Observaciones"] as string
             };

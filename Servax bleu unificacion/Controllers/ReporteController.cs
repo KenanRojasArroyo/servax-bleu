@@ -14,6 +14,15 @@ namespace Servax_bleu_unificacion.Controllers
         public int TotalMortalidad { get; set; }
     }
 
+    public class ReporteCarnadaItem
+    {
+        public string NombreBarco { get; set; }
+        public string NombreCorral { get; set; }
+        public DateTime Mes { get; set; }
+        public decimal TotalToneladas { get; set; }
+        public int TotalViajes { get; set; }
+    }
+
     /// <summary>
     /// Task flow Fase 2: "Generar reporte de mortalidad".
     /// También cubre el RF del cliente: "reportes exportables (alimentación vs. mortalidad)".
@@ -90,6 +99,85 @@ namespace Servax_bleu_unificacion.Controllers
                                 Mes = dr.GetDateTime(dr.GetOrdinal("Mes")),
                                 TotalAlimentoKg = dr["TotalAlimentoKg"] != DBNull.Value ? dr.GetDecimal(dr.GetOrdinal("TotalAlimentoKg")) : 0,
                                 TotalMortalidad = dr["TotalMortalidad"] != DBNull.Value ? dr.GetInt32(dr.GetOrdinal("TotalMortalidad")) : 0
+                            });
+                        }
+                    }
+                }
+            }
+
+            return datos;
+        }
+
+        // GET: Reporte/Carnada
+        public ActionResult Carnada(int? idCorral, DateTime? desde, DateTime? hasta)
+        {
+            var datos = ObtenerDatosCarnada(idCorral, desde, hasta);
+
+            using (SqlConnection con = cn.ObtenerConexion())
+            {
+                con.Open();
+                ViewBag.Corrales = ObtenerCorrales(con);
+            }
+
+            ViewBag.IdCorralFiltro = idCorral;
+            ViewBag.Desde = desde;
+            ViewBag.Hasta = hasta;
+            return View(datos);
+        }
+
+        // GET: Reporte/CarnadaCsv — exportación (RF: reportes exportables)
+        public ActionResult CarnadaCsv(int? idCorral, DateTime? desde, DateTime? hasta)
+        {
+            var datos = ObtenerDatosCarnada(idCorral, desde, hasta);
+
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine("Barco,Corral,Mes,TotalToneladas,TotalViajes");
+            foreach (var item in datos)
+            {
+                sb.AppendLine($"{item.NombreBarco},{item.NombreCorral},{item.Mes:yyyy-MM},{item.TotalToneladas},{item.TotalViajes}");
+            }
+
+            return File(System.Text.Encoding.UTF8.GetBytes(sb.ToString()), "text/csv", "reporte_carnada.csv");
+        }
+
+        private List<ReporteCarnadaItem> ObtenerDatosCarnada(int? idCorral, DateTime? desde, DateTime? hasta)
+        {
+            var datos = new List<ReporteCarnadaItem>();
+
+            using (SqlConnection con = cn.ObtenerConexion())
+            {
+                con.Open();
+                string query = @"
+                    SELECT b.Nombre AS NombreBarco, c.Nombre AS NombreCorral,
+                           DATEFROMPARTS(YEAR(da.Fecha), MONTH(da.Fecha), 1) AS Mes,
+                           SUM(da.CantidadToneladas) AS TotalToneladas,
+                           COUNT(*) AS TotalViajes
+                    FROM DistribucionAlimento da
+                    INNER JOIN Barco b ON da.IdBarco = b.IdBarco
+                    INNER JOIN Corral c ON da.IdCorral = c.IdCorral
+                    WHERE (@idCorral IS NULL OR da.IdCorral = @idCorral)
+                      AND (@desde IS NULL OR da.Fecha >= @desde)
+                      AND (@hasta IS NULL OR da.Fecha <= @hasta)
+                    GROUP BY b.Nombre, c.Nombre, YEAR(da.Fecha), MONTH(da.Fecha)
+                    ORDER BY c.Nombre, Mes;";
+
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@idCorral", (object)idCorral ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@desde", (object)desde ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@hasta", (object)hasta ?? DBNull.Value);
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        while (dr.Read())
+                        {
+                            datos.Add(new ReporteCarnadaItem
+                            {
+                                NombreBarco = dr["NombreBarco"] as string,
+                                NombreCorral = dr["NombreCorral"] as string,
+                                Mes = dr.GetDateTime(dr.GetOrdinal("Mes")),
+                                TotalToneladas = dr["TotalToneladas"] != DBNull.Value ? Convert.ToDecimal(dr["TotalToneladas"]) : 0,
+                                TotalViajes = dr["TotalViajes"] != DBNull.Value ? dr.GetInt32(dr.GetOrdinal("TotalViajes")) : 0
                             });
                         }
                     }
